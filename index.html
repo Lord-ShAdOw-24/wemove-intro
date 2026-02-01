@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEMOVE - Futuriste</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script  src="script/index.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
@@ -105,6 +106,34 @@
 </head>
 <body class="selection:bg-pink-500">
 
+    <div id="contact-choice" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div class="glass p-8 rounded-3xl w-[90%] max-w-sm text-center space-y-6">
+            <h3 class="text-2xl font-black">Nous contacter</h3>
+            <p class="text-sm opacity-70">
+                Choisissez votre moyen de communication
+            </p>
+
+            <div class="flex flex-col gap-4">
+                <button
+                    onclick="contactWhatsApp()"
+                    class="flex items-center justify-center gap-3 bg-green-500/20 text-green-400 py-4 rounded-2xl font-bold hover:scale-105 transition">
+                    <i class="fab fa-whatsapp text-xl"></i> WhatsApp
+                </button>
+
+                <button
+                    onclick="contactMail()"
+                    class="flex items-center justify-center gap-3 bg-blue-500/20 text-blue-400 py-4 rounded-2xl font-bold hover:scale-105 transition">
+                    <i class="fa fa-envelope text-xl"></i> Email
+                </button>
+            </div>
+
+            <button onclick="closeContactChoice()"
+                    class="text-xs opacity-50 hover:opacity-100">
+                Annuler
+            </button>
+        </div>
+    </div>
+
     <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" class="center-logo" alt="Tech Center">
 
     <div id="word-container"></div>
@@ -158,7 +187,7 @@
             <p class="text-lg opacity-80 max-w-2xl mb-12" data-key="hero-sub">
                 Nous créons des infrastructures digitales haute performance et des solutions d'IA pour propulser les entreprises africaines sur la scène mondiale.
             </p>
-            <button class="bg-white text-black px-10 py-5 rounded-2xl font-bold hover:scale-105 transition shadow-xl" data-key="btn-project">
+            <button class="bg-white text-black px-10 py-5 rounded-2xl font-bold hover:scale-105 transition shadow-xl" data-key="btn-project" onclick="openContactChoice()">
                 Discuter du projet 🚀
             </button>
         </section>
@@ -248,107 +277,29 @@
                 </div>
                 <div class="flex flex-col gap-4">
                     <h5 class="font-bold">Social</h5>
-                    <a href="#" class="text-sm opacity-50 hover:opacity-100">LinkedIn</a>
-                    <a href="#" class="text-sm opacity-50 hover:opacity-100">Twitter</a>
+                        <a href="https://www.linkedin.com/company/wemove-tech"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-sm opacity-50 hover:opacity-100">
+                            LinkedIn
+                        </a>
+
+                        <a href="https://twitter.com/wemove_tech"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-sm opacity-50 hover:opacity-100">
+                            Twitter
+                        </a>
+
                 </div>
             </div>
         </div>
         <div class="text-center mt-20 opacity-20 text-[10px] tracking-widest uppercase">
-            © 2024 WEMOVE. TOUS DROITS RÉSERVÉS.
+            © <span id="current-year"></span> WEMOVE. TOUS DROITS RÉSERVÉS.
         </div>
     </footer>
 
     <script>
-        // 1. Gestion des Gouttes (2 par seconde)
-        function createRaindrop() {
-            const drop = document.createElement('div');
-            drop.className = 'drop';
-            drop.style.left = Math.random() * 100 + 'vw';
-            drop.style.top = '-20px';
-            drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            document.body.appendChild(drop);
-            setTimeout(() => drop.remove(), 5000);
-        }
-        setInterval(createRaindrop, 500);
-
-        // 2. Effet Ripple (Ondulation)
-        document.addEventListener('mousedown', (e) => {
-            const ripple = document.createElement('div');
-            ripple.className = 'ripple';
-            const size = 50;
-            ripple.style.width = size + 'px';
-            ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - size/2) + 'px';
-            ripple.style.top = (e.clientY - size/2) + 'px';
-            document.body.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 800);
-        });
-
-        // 3. Animation WEMOVE dispersée
-        const word = "WEMOVE";
-        const container = document.getElementById('word-container');
-        const colors = ['#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
-
-        function animateWEMOVE() {
-            container.innerHTML = '';
-            const letters = word.split('');
-            
-            letters.forEach((l, i) => {
-                const span = document.createElement('span');
-                span.className = 'letter';
-                span.innerText = l;
-                span.style.color = colors[i % colors.length];
-                span.style.left = (i * 50 - 150) + 'px';
-                container.appendChild(span);
-
-                // Séquence d'animation
-                setTimeout(() => {
-                    span.style.transition = 'all 1s ease';
-                    span.style.opacity = '1';
-                    span.style.transform = 'translateY(-20px)'; // Lévitation
-                    
-                    // Dispersion après 2 secondes
-                    setTimeout(() => {
-                        const randomX = (Math.random() - 0.5) * 1000;
-                        const randomY = (Math.random() - 0.5) * 1000;
-                        span.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomX/2}deg)`;
-                        span.style.opacity = '0';
-                    }, 2000);
-                }, i * 300);
-            });
-        }
-        setInterval(animateWEMOVE, 6000);
-        animateWEMOVE();
-
-        // 4. Traduction Réelle
-        const translations = {
-            fr: { "badge": "L'Afrique Numérique est en marche", "btn-project": "Discuter du projet 🚀", "hero-sub": "Nous créons des infrastructures digitales haute performance." },
-            en: { "badge": "Digital Africa is on the move", "btn-project": "Discuss project 🚀", "hero-sub": "We create high-performance digital infrastructures." }
-        };
-
-        function translatePage(lang) {
-            document.getElementById('lang-btn').innerText = lang.toUpperCase();
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                el.innerText = translations[lang][key];
-            });
-        }
-
-        function setFlag(code) {
-            document.getElementById('flag-btn').src = `https://flagcdn.com/w40/${code}.png`;
-        }
-
-        // 5. Menu Hamburger
-        const menu = document.getElementById('mobile-menu');
-        const hamburger = document.getElementById('hamburger');
-        const closeMenu = document.getElementById('close-menu');
-
-        function toggleMenu() {
-            const isOpen = menu.style.transform === 'translateX(0%)';
-            menu.style.transform = isOpen ? 'translateX(100%)' : 'translateX(0%)';
-        }
-        hamburger.onclick = toggleMenu;
-        closeMenu.onclick = toggleMenu;
     </script>
 </body>
 </html>
